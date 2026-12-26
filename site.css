@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0;color:#102f41;font:16px Arial,sans-serif;--green:#007d70}
+a{text-decoration:none;color:inherit}
+a:hover,summary:hover{color:var(--green)}
+header>div,section:not(.hero,#pedido),.hero>div,.grid{width:min(1160px,89%);margin:auto}
+header>div,article,nav,.btn,strong,.cards a{display:flex;align-items:center}
+header>div{height:84px;justify-content:space-between}
+.logo{font:bold 31px Georgia;letter-spacing:-1.5px}
+.logo b{float:left;color:var(--green);font-size:44px;margin-right:7px}
+.logo small{display:block;letter-spacing:5px;font:bold 10px Arial;letter-spacing:5px;text-align:center;color:var(--green)}
+nav{gap:36px;font-size:15px;font-weight:600}
+.btn{border:1px solid var(--green);background:var(--green);color:white;padding:0 22px;gap:10px;height:53px;justify-content:center;border-radius:50px;font:bold 15px Arial;cursor:pointer}
+header .btn{height:44px}
+.outline{color:#123a43;background:#ffffff99;border-color:#618482}
+.btn:hover{background:#07564e;color:white}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.hero{background:linear-gradient(90deg,#f6f6ee 0%,#f6f6ee 32%,#f6f6eedb 42%,transparent 66%),url(sala.jpg) right bottom/max(69%,1000px) auto no-repeat,#f6f6ee}
+.hero>div{padding:74px 0;min-height:520px}
+strong{font-size:12px;text-transform:uppercase;color:var(--green);letter-spacing:2px;gap:8px}
+h1,h2{letter-spacing:-.05em;margin:20px 0;line-height:1.04}
+h1{font-size:clamp(52px,5vw,74px);max-width:8.9em}
+em{color:var(--green);font-style:normal;display:block}
+p{color:#415664;line-height:1.6;font-size:18px;max-width:465px}
+article{gap:13px;margin-top:30px}
+section:not(.hero){padding:65px 0}
+h2{font-size:40px}
+#servicos{text-align:center}
+#servicos strong{justify-content:center}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:34px}
+.cards a{background:#f2f8f6;border-radius:18px;flex-direction:column;padding:28px 6px;gap:17px;position:relative;font-weight:bold}
+.cards svg{width:48px;height:48px;color:var(--green);stroke-width:1.2}
+.cards span{position:absolute;right:16px;top:13px;color:var(--green)}
+.cards a:hover{background:#def3ec}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8%}
+#pedido{background:#edf5f3}
+form,label{display:grid;gap:8px}
+form{gap:18px}
+input,select{width:100%;min-width:0;padding:13px;border:1px solid #aabfbb;border-radius:9px;font:16px Arial;background:white;color:inherit}
+small{line-height:1.45}
+details{padding:20px 0;border-bottom:1px solid #ddd}
+summary{cursor:pointer;font-weight:bold}
+footer{text-align:center;background:#102f41;color:white;padding:32px;line-height:2}
+@media(max-width:1000px){
+.hero{background-position:center,left 25vw bottom}
+.hero p{max-width:390px}
+.hero>div{padding:52px 0}
+nav{gap:15px}
+}
+@media(max-width:780px){
+nav{display:none}
+header>div{height:72px}
+header .btn{padding:0 13px}
+.hero{background:linear-gradient(#f6f6ee calc(100% - 63vw),transparent calc(100% - 33vw)),url(sala.jpg) center bottom/100% auto no-repeat}
+.hero>div{padding:38px 0 56vw}
+h1{font-size:clamp(36px,9.7vw,54px)}
+h2{font-size:32px}
+p{font-size:16px}
+article{gap:7px}
+article .btn{padding:0 9px;font-size:13px;flex:1;gap:4px}
+.cards{grid-template-columns:1fr 1fr}
+.cards a:last-child{grid-column:1/-1}
+.grid{grid-template-columns:100%;gap:35px}
+section:not(.hero){padding:42px 0}
+}
