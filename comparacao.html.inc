@@ -5,6 +5,6 @@
 <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 7L3 12L8 17M16 7L21 12L16 17"/></svg></i>
 <input type="range" min="0" max="100" value="50" aria-label="{name} — porcentagem da imagem limpa" aria-describedby="instrucao">
 </div>
-<small>Imagens ilustrativas. O resultado da limpeza varia conforme o material e o tipo de sujeira.</small>
+<small>Imagens ilustrativas.</small>
 <a href="#pedido" class="btn">Pedir orçamento para {item} →</a>
 </div>
