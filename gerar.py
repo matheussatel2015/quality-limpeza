@@ -24,8 +24,8 @@ for i,url in enumerate(pages):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{label}</title><meta name="description" content="{intro} Peça um orçamento grátis."><link rel="canonical" href="{link}">
 <meta property="og:title" content="{label}"><meta property="og:image" content="{base}sala.jpg"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="site.css"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
-<body><header><div><a class="logo" href="./"><b>✦</b>Quality<small>LIMPEZA</small></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
+<link rel="stylesheet" href="site.css?v=2"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
+<body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
 <main><section class="hero"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>
 <article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div></section>
