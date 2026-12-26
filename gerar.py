@@ -18,16 +18,18 @@ cards=''.join(f'<a href="{s[0]}.html"><img src="imagens/{s[0]}.webp" width="504"
 examples=[
  ('Sofá','','meu sofá','Sofá bege com manchas nos assentos e no encosto','Sofá com tecido limpo'),
  ('Tapete','tapete-','meu tapete','Tapete escurecido pelo uso, com manchas de líquidos, marcas de patas e urina de pet','Tapete claro com desenho geométrico'),
- ('Cortina','cortina-','minha cortina','Cortina encardida por poeira e poluição, com pontos de mofo na barra','Cortina clara com a barra limpa')]
+ ('Cortina','cortina-','minha cortina','Cortina encardida por poeira e poluição, com pontos de mofo na barra','Cortina clara com a barra limpa'),
+ ('Carpete','carpete-','meu carpete','Carpete de corredor com uma faixa encardida na área de passagem','Carpete do corredor com tom bege uniforme')]
 def compare(i):
- if i>3: return ''
+ indices=[pages.index(page)-1 for page in ('sofas.html','tapetes.html','cortinas.html','carpetes.html')]
+ if i and i-1 not in indices: return ''
  buttons=''
  if not i:
   buttons='<div class="escolha" role="group" aria-label="Escolha a comparação">'+''.join(f'<button type="button" aria-pressed="{str(j==0).lower()}">{item[0]}</button>' for j,item in enumerate(examples))+'</div>'
  panels=[]
  for j,(name,prefix,item,before,after) in enumerate(examples):
-  if i and i!=j+1: continue
-  panels.append(Path('comparacao.html.inc').read_text().format(idx=j,prefix=prefix,item=item,before=before,after=after,name=name,hidden='hidden' if not i and j else ''))
+  if i and i!=indices[j]+1: continue
+  panels.append(Path('comparacao.html.inc').read_text().format(idx=indices[j],prefix=prefix,item=item,before=before,after=after,name=name,hidden='hidden' if not i and j else ''))
  return f"""<section id="comparar"><strong>Antes e depois</strong>
 <h2>Veja a diferença</h2>{buttons}
 <p id="instrucao">Arraste a régua para a direita para ver a peça limpa ou para a esquerda para ver a sujeira.</p>
@@ -45,7 +47,7 @@ for i,url in enumerate(pages):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{label}</title><meta name="description" content="{intro} Peça um orçamento grátis."><link rel="canonical" href="{link}">
 <meta property="og:title" content="{label}"><meta property="og:image" content="{base}{photo}"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="site.css?v=6"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
+<link rel="stylesheet" href="site.css?v=7"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
 <body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
 <main><section class="hero{' service' if i else ''}"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>

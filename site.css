@@ -99,3 +99,7 @@ section:not(.hero){padding:42px 0}
 .escolha button{cursor:pointer;font:bold 15px Arial;color:var(--green);border:1px solid var(--green);background:white;border-radius:30px;padding:12px clamp(10px,3vw,26px)}
 .escolha button[aria-pressed=true]{background:var(--green);color:white}
 @media(max-width:420px){#comparar a{font-size:13px;padding:0 9px}}
+@media(max-width:480px){
+.escolha{display:grid;grid-template-columns:repeat(2,1fr)}
+.escolha button{min-height:44px}
+}
