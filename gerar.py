@@ -22,7 +22,7 @@ for i,url in enumerate(pages):
  photo=f'imagens/{slug}.webp' if i else 'sala.jpg'
  alt=['','Extração de sujeira do assento de um sofá bege','Escovação de um tapete estampado','Aplicação de vapor em uma cortina de tecido','Limpeza das lâminas de uma persiana com pano de microfibra','Extratora sobre um carpete bege'][i]
  visual=f'<img src="{photo}" width="504" height="504" alt="{alt}" fetchpriority="high">' if i else ''
- data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','logo':base+'logo.png','sameAs':[instagram],'contactPoint':{'@type':'ContactPoint','contactType':'Orçamentos e agendamentos','telephone':'+5541996151372','url':wa,'availableLanguage':'pt-BR'},'telephone':'+554130373277','url':base,'image':base+photo}}
+ data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','logo':base+'logo.png','sameAs':[instagram],'contactPoint':{'@type':'ContactPoint','contactType':'Orçamentos e agendamentos','telephone':'+5541996151372','url':wa,'availableLanguage':'pt-BR'},'telephone':'+5541996151372','url':base,'image':base+photo}}
  options=''.join(f'<option {"selected" if j==i else ""}>{s[1]}</option>' for j,s in enumerate(services,1))
  Path(url or 'index.html').write_text(f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -34,13 +34,13 @@ for i,url in enumerate(pages):
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>
 <article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div>{visual}</section>
 <section id="servicos"><strong>Nossos serviços</strong><h2>O que você quer limpar?</h2><div class="cards">{cards}</div></section>
-<section id="pedido"><div class="grid"><div><strong>Atendimento pelo WhatsApp</strong><h2>Peça seu orçamento grátis</h2><p>Para agendar, sugira uma data. A equipe confirma o valor e o horário na conversa. Você também pode enviar fotos por lá.</p><a href="tel:+554130373277">Ligue (41) 3037-3277</a></div>
+<section id="pedido"><div class="grid"><div><strong>Atendimento pelo WhatsApp</strong><h2>Peça seu orçamento grátis</h2><p>Para agendar, sugira uma data. A equipe confirma o valor e o horário na conversa. Você também pode enviar fotos por lá.</p></div>
 <form><label>Serviço<select required>{options}</select></label><label>Bairro e cidade<input required maxlength="90" placeholder="Ex. Batel, Curitiba"></label><label>Data desejada (opcional)<input type="date"></label><button class="btn">{chat} Continuar no WhatsApp</button><small>Ao continuar, os dados serão compartilhados com o WhatsApp para preparar a mensagem. Envie para concluir o pedido.</small></form></div></section>
 <section class="grid"><div id="sobre"><strong>Sobre nós</strong><h2>Em Curitiba desde 1997</h2><p>César e Célia fundaram a Quality Limpeza depois de quase cinco anos de experiência com higienização de carpetes, tapetes, estofados e cortinas. Hoje atendemos Curitiba e região.</p></div>
 <div id="duvidas"><strong>Dúvidas frequentes</strong><details open><summary>{q}</summary><p>{a}</p></details><details><summary>Quanto custa a limpeza?</summary><p>O orçamento depende das medidas, da quantidade de peças e do material. Envie fotos e informe se há manchas para receber uma avaliação.</p></details></div></section></main>
 <footer id="contato">
 <div><b>Quality Limpeza</b><br>Curitiba e região · PR<br><a href="privacidade.html">Privacidade</a></div>
-<div><b>Orçamentos e agendamentos</b><br><a href="{wa}">WhatsApp (41) 99615-1372</a><br><a href="tel:+554130373277">Telefone (41) 3037-3277</a></div>
+<div><b>Orçamentos e agendamentos</b><br><a href="{wa}">WhatsApp (41) 99615-1372</a></div>
 <div><b>Instagram</b><br><a href="{instagram}">@oficial.quality_limpeza</a></div></footer>
 <script src="pedido.js"></script></body></html>''')
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+u+'</loc></url>' for u in pages)+'</urlset>')
