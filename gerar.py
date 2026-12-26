@@ -13,22 +13,25 @@ pages=['']+[s[0]+'.html' for s in services]
 def svg(d):
  return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 chat=svg('M4 17L2 22L8 20A9.5 9.5 0 1 0 4 17Z M8 7Q7 13 16 16L17 14L14 13L13 14Q10 12 10 11L11 10L9 7Z')
-cards=''.join(f'<a href="{s[0]}.html">{svg(s[-1])}{s[1]}<span>→</span></a>' for s in services)
+cards=''.join(f'<a href="{s[0]}.html"><img src="imagens/{s[0]}.webp" width="504" height="504" alt="" loading="lazy">{s[1]}<span>→</span></a>' for s in services)
 for i,url in enumerate(pages):
  slug,name,title,intro,q,a,d=services[i-1] if i else ('','','Higienização de estofados','Desde 1997, a Quality cuida de sofás, tapetes, cortinas, persianas e carpetes em Curitiba e região.','Como funciona o agendamento?','Escolha o serviço e sugira uma data. Envie o pedido pelo WhatsApp e aguarde a equipe confirmar o valor e o horário.','')
  label=title+' em Curitiba | Quality Limpeza'
  link=base+url
- data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','telephone':'+554130373277','url':base,'image':base+'sala.jpg'}}
+ photo=f'imagens/{slug}.webp' if i else 'sala.jpg'
+ alt=['','Extração de sujeira do assento de um sofá bege','Escovação de um tapete estampado','Aplicação de vapor em uma cortina de tecido','Limpeza das lâminas de uma persiana com pano de microfibra','Extratora sobre um carpete bege'][i]
+ visual=f'<img src="{photo}" width="504" height="504" alt="{alt}" fetchpriority="high">' if i else ''
+ data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','telephone':'+554130373277','url':base,'image':base+photo}}
  options=''.join(f'<option {"selected" if j==i else ""}>{s[1]}</option>' for j,s in enumerate(services,1))
  Path(url or 'index.html').write_text(f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{label}</title><meta name="description" content="{intro} Peça um orçamento grátis."><link rel="canonical" href="{link}">
-<meta property="og:title" content="{label}"><meta property="og:image" content="{base}sala.jpg"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="site.css?v=2"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
+<meta property="og:title" content="{label}"><meta property="og:image" content="{base}{photo}"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
+<link rel="stylesheet" href="site.css?v=3"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
 <body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
-<main><section class="hero"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
+<main><section class="hero{' service' if i else ''}"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>
-<article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div></section>
+<article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div>{visual}</section>
 <section id="servicos"><strong>Nossos serviços</strong><h2>O que você quer limpar?</h2><div class="cards">{cards}</div></section>
 <section id="pedido"><div class="grid"><div><strong>Atendimento pelo WhatsApp</strong><h2>Peça seu orçamento grátis</h2><p>Para agendar, sugira uma data. A equipe confirma o valor e o horário na conversa. Você também pode enviar fotos por lá.</p><a href="tel:+554130373277">Ligue (41) 3037-3277</a></div>
 <form><label>Serviço<select required>{options}</select></label><label>Bairro e cidade<input required maxlength="90" placeholder="Ex. Batel, Curitiba"></label><label>Data desejada (opcional)<input type="date"></label><button class="btn">{chat} Continuar no WhatsApp</button><small>Ao continuar, os dados serão compartilhados com o WhatsApp para preparar a mensagem. Envie para concluir o pedido.</small></form></div></section>

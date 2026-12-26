@@ -26,9 +26,9 @@ h2{font-size:40px}
 #servicos{text-align:center}
 #servicos strong{justify-content:center}
 .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:34px}
-.cards a{background:#f2f8f6;border-radius:18px;flex-direction:column;padding:28px 6px;gap:17px;position:relative;font-weight:bold}
-.cards svg{width:48px;height:48px;color:var(--green);stroke-width:1.2}
-.cards span{position:absolute;right:16px;top:13px;color:var(--green)}
+.cards a{background:#f2f8f6;border-radius:18px;flex-direction:column;padding:0 0 18px;overflow:hidden;text-align:center;gap:17px;position:relative;font-weight:bold}
+.cards img{width:100%;height:auto;aspect-ratio:1.22;object-fit:cover}
+.cards span{position:absolute;right:10px;top:10px;background:white;padding:5px;border-radius:50%;width:29px;color:var(--green)}
 .cards a:hover{background:#def3ec}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8%}
 #pedido{background:#edf5f3}
@@ -60,4 +60,17 @@ article .btn{padding:0 9px;font-size:13px;flex:1;gap:4px}
 .cards a:last-child{grid-column:1/-1}
 .grid{grid-template-columns:100%;gap:35px}
 section:not(.hero){padding:42px 0}
+}
+.service{display:grid;grid-template-columns:54% 42%;gap:4%;align-items:center;background:#f6f6ee;padding:40px max(5.5%, (100% - 1160px)/2)}
+.service>div{width:100%;min-height:0;padding:0}
+.service>img{width:100%;height:auto;border-radius:24px}
+@media(max-width:950px){
+.service article{flex-wrap:wrap}
+.service h1{font-size:clamp(34px,8vw,48px)}
+.cards a{font-size:14px}
+}
+@media(max-width:780px){
+.service{grid-template-columns:100%;gap:26px}
+.service img{max-width:504px;margin:auto}
+.cards a:last-child img{aspect-ratio:1.7}
 }
