@@ -28,12 +28,13 @@ for i,url in enumerate(pages):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{label}</title><meta name="description" content="{intro} Peça um orçamento grátis."><link rel="canonical" href="{link}">
 <meta property="og:title" content="{label}"><meta property="og:image" content="{base}{photo}"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="site.css?v=4"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
+<link rel="stylesheet" href="site.css?v=5"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
 <body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
 <main><section class="hero{' service' if i else ''}"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>
 <article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div>{visual}</section>
 <section id="servicos"><strong>Nossos serviços</strong><h2>O que você quer limpar?</h2><div class="cards">{cards}</div></section>
+{Path("comparacao.html.inc").read_text() if i in (0,1) else ""}
 <section id="pedido"><div class="grid"><div><strong>Atendimento pelo WhatsApp</strong><h2>Peça seu orçamento grátis</h2><p>Para agendar, sugira uma data. A equipe confirma o valor e o horário na conversa. Você também pode enviar fotos por lá.</p></div>
 <form><label>Serviço<select required>{options}</select></label><label>Bairro e cidade<input required maxlength="90" placeholder="Ex. Batel, Curitiba"></label><label>Data desejada (opcional)<input type="date"></label><button class="btn">{chat} Continuar no WhatsApp</button><small>Ao continuar, os dados serão compartilhados com o WhatsApp para preparar a mensagem. Envie para concluir o pedido.</small></form></div></section>
 <section class="grid"><div id="sobre"><strong>Sobre nós</strong><h2>Em Curitiba desde 1997</h2><p>César e Célia fundaram a Quality Limpeza depois de quase cinco anos de experiência com higienização de carpetes, tapetes, estofados e cortinas. Hoje atendemos Curitiba e região.</p></div>

@@ -78,3 +78,20 @@ section:not(.hero){padding:42px 0}
 #contato b{color:white;font-size:18px}
 #contato a:hover,#contato a:focus{color:#89deff;text-decoration:underline}
 @media(max-width:780px){#contato{flex-direction:column;text-align:center}}
+#comparar{text-align:center;max-width:950px}
+#comparar strong{justify-content:center}
+#comparar p{max-width:660px;margin:0 auto 24px}
+#comparar small{display:block;margin:14px auto 22px;color:#415664}
+#comparar a{width:fit-content;margin:auto}
+.comparador{--limpo:50%;position:relative;aspect-ratio:2;overflow:hidden;border-radius:20px;user-select:none;background:#eae5dd}
+.comparador div,.comparador img,.comparador input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparador .antes{clip-path:inset(0 0 0 var(--limpo))}
+.comparador .depois{clip-path:inset(0 calc(100% - var(--limpo)) 0 0)}
+.comparador span{position:absolute;top:14px;background:#102f41;color:white;font:bold 14px Arial;padding:7px 16px;border-radius:30px}
+.antes span{right:14px}
+.depois span{left:14px;background:var(--green)}
+.comparador i{position:absolute;left:var(--limpo);transform:translateX(-50%);height:100%;width:3px;background:white;box-shadow:0 0 8px #0005;display:grid;place-items:center}
+.comparador svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;padding:8px;border-radius:50%;box-shadow:0 2px 12px #0004;background:white;color:var(--green)}
+.comparador input{opacity:0;margin:0;padding:0;border:0;cursor:ew-resize;touch-action:pan-y}
+.comparador:focus-within{outline:3px solid var(--green);outline-offset:4px}
+@media(max-width:600px){.comparador{aspect-ratio:1.35}#comparar a{padding:0 14px}}
