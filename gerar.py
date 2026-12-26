@@ -7,6 +7,7 @@ services=[
 ('cortinas','Cortinas','Limpeza de cortinas','Conte os painéis e informe altura e largura aproximadas. Avise se há forro, blackout ou tecido delicado para orientar a avaliação.','Preciso retirar a cortina antes da limpeza?','Antes de desmontar, envie uma foto do trilho ou varão e combine com a equipe como será feita a retirada.','M2 3H22M4 4V21H9L7 14Q11 10 11 4M20 4V21H15L17 14Q13 10 13 4M4 14H8M16 14H20'),
 ('persianas','Persianas','Limpeza de persianas','Indique se a persiana é horizontal, vertical ou de rolo. Envie as medidas da janela e uma foto das lâminas ou do tecido.','O que fazer se o mecanismo estiver travado?','Evite forçar o acionamento. Avise a equipe sobre a dificuldade antes de combinar a limpeza.','M3 3H21V6H3Z M5 6L3 10H17L16 6M5 10L3 14H17L16 10M5 14L3 18H17L16 14M20 6V18M20 18L19 21H21Z'),
 ('carpetes','Carpetes','Higienização de carpetes','Informe a área aproximada em metros quadrados, o número de ambientes e se há escadas ou móveis que dificultem o acesso.','Como calcular a área do carpete?','Multiplique o comprimento pela largura de cada ambiente em metros. Some os resultados e informe separadamente os degraus.','M5 5A3 3 0 1 0 8 8V17A3 3 0 1 1 5 14H16V8A3 3 0 1 1 19 11H16M5 5H19M5 20H21L16 14M5 17H6')]
+instagram='https://www.instagram.com/oficial.quality_limpeza/'
 wa='https://wa.me/5541996151372'
 home='Limpeza de estofados em Curitiba e região'
 pages=['']+[s[0]+'.html' for s in services]
@@ -21,14 +22,14 @@ for i,url in enumerate(pages):
  photo=f'imagens/{slug}.webp' if i else 'sala.jpg'
  alt=['','Extração de sujeira do assento de um sofá bege','Escovação de um tapete estampado','Aplicação de vapor em uma cortina de tecido','Limpeza das lâminas de uma persiana com pano de microfibra','Extratora sobre um carpete bege'][i]
  visual=f'<img src="{photo}" width="504" height="504" alt="{alt}" fetchpriority="high">' if i else ''
- data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','telephone':'+554130373277','url':base,'image':base+photo}}
+ data={'@context':'https://schema.org','@type':'Service','name':title,'url':link,'areaServed':'Curitiba e região','provider':{'@type':'Organization','name':'Quality Limpeza','foundingDate':'1997','logo':base+'logo.png','sameAs':[instagram],'contactPoint':{'@type':'ContactPoint','contactType':'Orçamentos e agendamentos','telephone':'+5541996151372','url':wa,'availableLanguage':'pt-BR'},'telephone':'+554130373277','url':base,'image':base+photo}}
  options=''.join(f'<option {"selected" if j==i else ""}>{s[1]}</option>' for j,s in enumerate(services,1))
  Path(url or 'index.html').write_text(f'''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{label}</title><meta name="description" content="{intro} Peça um orçamento grátis."><link rel="canonical" href="{link}">
 <meta property="og:title" content="{label}"><meta property="og:image" content="{base}{photo}"><meta property="og:url" content="{link}"><meta property="og:description" content="{intro}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="site.css?v=3"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
-<body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
+<link rel="stylesheet" href="site.css?v=4"><script type="application/ld+json">{json.dumps(data,ensure_ascii=False)}</script></head>
+<body><header><div><a class="logo" href="./"><img src="logo.png" width="537" height="204" alt="Quality Limpeza"></a><nav><a href="./">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav><a class="btn" href="{wa}">{chat} WhatsApp</a></div></header>
 <main><section class="hero{' service' if i else ''}"><div><strong>{svg('M12 22Q-4 6 12 2Q28 6 12 22M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10')} Curitiba e região</strong>
 <h1>{title} <em>em Curitiba</em></h1><p>{intro}</p>
 <article><a class="btn" href="#pedido">Orçamento grátis →</a><a class="outline btn" href="#pedido" id="book">{svg('M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7M9 15L11 17L15 13')} Agendar limpeza</a></article></div>{visual}</section>
@@ -37,7 +38,10 @@ for i,url in enumerate(pages):
 <form><label>Serviço<select required>{options}</select></label><label>Bairro e cidade<input required maxlength="90" placeholder="Ex. Batel, Curitiba"></label><label>Data desejada (opcional)<input type="date"></label><button class="btn">{chat} Continuar no WhatsApp</button><small>Ao continuar, os dados serão compartilhados com o WhatsApp para preparar a mensagem. Envie para concluir o pedido.</small></form></div></section>
 <section class="grid"><div id="sobre"><strong>Sobre nós</strong><h2>Em Curitiba desde 1997</h2><p>César e Célia fundaram a Quality Limpeza depois de quase cinco anos de experiência com higienização de carpetes, tapetes, estofados e cortinas. Hoje atendemos Curitiba e região.</p></div>
 <div id="duvidas"><strong>Dúvidas frequentes</strong><details open><summary>{q}</summary><p>{a}</p></details><details><summary>Quanto custa a limpeza?</summary><p>O orçamento depende das medidas, da quantidade de peças e do material. Envie fotos e informe se há manchas para receber uma avaliação.</p></details></div></section></main>
-<footer>Quality Limpeza · Curitiba, PR &nbsp; <a href="{wa}">WhatsApp (41) 99615-1372</a> · <a href="privacidade.html">Privacidade</a></footer>
+<footer id="contato">
+<div><b>Quality Limpeza</b><br>Curitiba e região · PR<br><a href="privacidade.html">Privacidade</a></div>
+<div><b>Orçamentos e agendamentos</b><br><a href="{wa}">WhatsApp (41) 99615-1372</a><br><a href="tel:+554130373277">Telefone (41) 3037-3277</a></div>
+<div><b>Instagram</b><br><a href="{instagram}">@oficial.quality_limpeza</a></div></footer>
 <script src="pedido.js"></script></body></html>''')
 Path('sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+base+u+'</loc></url>' for u in pages)+'</urlset>')
 Path('robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'sitemap.xml\n')
